@@ -1,4 +1,4 @@
-key updates in the week July 18 - 24, 2021
+Key updates in the week July 18 - 24, 2021
 
 1. Changes to the documentation
 
