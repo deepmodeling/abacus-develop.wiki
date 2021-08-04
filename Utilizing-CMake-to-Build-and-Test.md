@@ -16,7 +16,7 @@ There are three (eternal) formulae: dependency, target, and rules.
 When we talk about "dependency" in building procedure, what really matters are: **include directories, definitions, and libraries**. To introduce a dependency package into the program, we need to configure those three things. 
 
 Luckily, CMake community provides a convenient approach for commonly-used packages (e.g. Boost, FFTW, CUDA). It's quite simple to do so:
-```bash
+```cmake
 # CMakeLists.txt
 find_package(Boost)
 if(Boost_FOUND)
