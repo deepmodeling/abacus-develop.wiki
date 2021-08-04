@@ -58,4 +58,9 @@ Some common usage:
 - `add_compile_options(-O2 -g)`
 - `install(<path-to-install-dir>)`
 
+## How do I add a new feature?
 
+Remember the basic control sequence:
+- add an option to `CMakeLists.txt` in project root directory;
+- if the flag is defined, include new library/source code;
+- test with `cmake . -D<your-flag>`.
