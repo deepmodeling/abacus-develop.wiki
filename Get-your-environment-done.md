@@ -10,10 +10,17 @@ We strongly recommend using public key authentication to avoid entering password
 - put the key onto the server: `ssh-copy-id user@host`. This is the very last time you enter your password.
 
 For Windows users, follow [Install OpenSSH](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) guide to install the `ssh` and `ssh-keygen` tools. There is not a `ssh-copy-id` command on Windows, so you have to do it manually. Try `type $env:USERPROFILE\.ssh\id_rsa.pub | ssh user@host "cat >> .ssh/authorized_keys"`.  Read the [origin blog post](https://www.chrisjhart.com/Windows-10-ssh-copy-id/) for further information.
+## Fast lane
+Using [Container](https://code.visualstudio.com/docs/remote/containers) in VS Code, regardless of the platform you are on.
+- Click "Clone Repositry" in VS Code Explore page on side bar, and enter the address of abacus repositry.
+- Install requirements and compile abacus, or
+- Follow the instruction on the notification area. This will clone a docker image containing all of the requirements.
 
 ## Using Linux 
-### Oh-my-zsh
+### Shell
 The default shell is `bash` in most cases. We recomment replacing it with Z shell by the [Oh My Zsh](https://ohmyz.sh/) tool.
+
+Another choice is [fish shell](https://fishshell.com/). It comes with an user-friendly interface, however, and some compatiability issues - still worth trying.
 ### Visual Studio Code
 The best editor to use for remote developing. We'll discuss it on a dedicated page.
 
