@@ -93,3 +93,23 @@ make -j9
 make PREFIX=/usr/local install
 ```
 
+## ELPA
+We use [ELPA](https://elpa.mpcdf.mpg.de/) to solve eigenvalue. 
+```bash
+ wget https://elpa.mpcdf.mpg.de/software/tarball-archive/Releases/2021.05.002/elpa-2021.05.002.tar.gz
+tar xzf elpa-2021.05.002.tar.gz
+cd elpa-2021.05.002 
+mkdir build 
+cd build 
+../configure CFLAGS="-O3 -march=native -funsafe-loop-optimizations -funsafe-math-optimizations -ftree-vect-loop-version -ftree-vectorize" \
+    FCFLAGS="-O2 -mavx" --disable-avx512 
+make -j9 
+make PREFIX=/usr/local install
+ln -s /usr/local/include/elpa-2021.05.002/elpa /usr/local/include/ 
+```
+## Cereal
+We use [Cereal](https://uscilab.github.io/cereal/) to serialize data. It is a header-only library. 
+```bash
+git clone https://github.com/USCiLab/cereal.git \
+cp -r cereal/include /usr/local
+```
