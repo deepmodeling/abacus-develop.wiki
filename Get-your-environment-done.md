@@ -12,7 +12,7 @@ We strongly recommend using public key authentication to avoid entering password
 For Windows users, follow [Install OpenSSH](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) guide to install the `ssh` and `ssh-keygen` tools. There is not a `ssh-copy-id` command on Windows, so you have to do it manually. Try `type $env:USERPROFILE\.ssh\id_rsa.pub | ssh user@host "cat >> .ssh/authorized_keys"`.  Read the [origin blog post](https://www.chrisjhart.com/Windows-10-ssh-copy-id/) for further information.
 ## Fast lane
 Using [Container](https://code.visualstudio.com/docs/remote/containers) in VS Code, regardless of the platform you are on.
-- Click "Clone Repositry" in VS Code Explore page on side bar, and enter the address of abacus repositry.
+- Click "Clone Repositry" in VS Code Explore page on side bar (usually left-top), and enter the address of abacus repositry.
 - Install requirements and compile abacus, or
 - Follow the instruction on the notification area. This will clone a docker image containing all of the requirements.
 
