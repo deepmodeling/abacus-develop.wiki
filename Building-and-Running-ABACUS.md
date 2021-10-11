@@ -1,0 +1,95 @@
+# Requirements
+Please refer to [installation guide](https://github.com/deepmodeling/abacus-develop/blob/develop/doc/install.md#prerequisites). Below, we will discuss each required components:
+- Compiler, including MPI support
+- Math libs, including FFTW
+- ELPA
+- Cereal
+
+Too long; don't read: see also `dockerfile.*` under abacus repositry root path for reference. The lines starting with `RUN` indicate commands.
+## Intel oneAPI toolkit
+The [Intel® oneAPI toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/commercial-base-hpc.html) provides a complete toolchain. The [Intel® oneAPI Base Toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/all-toolkits.html#base-kit) contains Intel® oneAPI Math Kernel Library (aka `MKL`), providing a fast BLAS library. The [Intel® oneAPI HPC Toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/all-toolkits.html#hpc-kit) contains compilers with MPI Library.
+
+**Pros**: you don't need to compile varios BLAS libraries by yourself.
+
+**Cons**: **large disk usage**; potential backfire on non-Intel platform.
+
+Below are minimum required components by ABACUS:
+```bash
+apt-get install -y  \
+		intel-oneapi-compiler-dpcpp-cpp-and-cpp-classic \
+		intel-oneapi-compiler-fortran \
+		intel-oneapi-mkl-devel \
+		intel-oneapi-mpi-devel
+```
+
+**Alternatively**, install the whole Toolkit by the links above (recommended), or by the commands below. Be sure to check disk free space before:
+
+```bash 
+wget https://registrationcenter-download.intel.com/akdlm/irc_nas/18236/l_BaseKit_p_2021.4.0.3422_offline.sh
+sudo bash l_BaseKit_p_2021.4.0.3422_offline.sh
+wget https://registrationcenter-download.intel.com/akdlm/irc_nas/18211/l_HPCKit_p_2021.4.0.3347_offline.sh
+sudo bash l_HPCKit_p_2021.4.0.3347_offline.sh
+```
+
+After installing, [configure your system](https://software.intel.com/content/www/us/en/develop/documentation/get-started-with-intel-oneapi-render-linux/top/configure-your-system.html). To work at a Command Line Interface (CLI), you may configure the components of the oneAPI toolkits using environment variable script.
+
+```bash
+source /opt/intel/oneapi/setvars.sh
+```
+
+DO NOT forget to set env vars **each time** you create a new shell window! Most error happens here. To configure environment variables to be set up automatically, add the command above to your `~/.bashrc` or `~/.zshrc`, respectively. Check correctness by `mpiicc --version`, and it should show something like:
+> icc (ICC) 2021.1 Beta 20201112 Copyright (C) 1985-2020 Intel Corporation.  All rights reserved.
+
+The compilers we use are: `mpiicc`, `mpiicpc` and `mpiifort`, being counterparts to `mpicc`, `mpicxx` and `gfortran`.
+
+Now, go to the ELPA part after completing the installation. Continue to read if you decide not using Intel oneAPI kit.
+
+## Compilers
+### gcc
+Abacus requires a minimum `gcc` version of 4.9.2. Check by `gcc --version`.
+We recommend using the latest `gcc`.
+If the gcc is not qualified,
+- Install from apt/yum: `apt-get install gcc`
+- Install [Red Hat Developer Toolset](Red Hat Developer Toolset)
+
+### gfortran
+ELPA requires a fortran compiler. `apt-get install gfortran` helps.
+
+### MPI
+Abacus relies on MPI to scale up. This requires compilers with MPI wrapper, _e.g._ `mpicc`. We recommend using [MPICH](https://www.mpich.org/):
+
+```bash
+apt-get install mpich libmpich-dev
+```
+
+## Math libs
+### BLAS
+We use [OpenBLAS](https://github.com/xianyi/OpenBLAS).
+
+```bash
+git clone https://github.com/xianyi/OpenBLAS.git
+cd OpenBLAS 
+make -j9 FC=gfortran
+make PREFIX=/usr/local install
+```
+
+### ScaLAPACK
+```bash
+git clone https://github.com/darelbeida/scalapack.git -b v2.0.2-openblas --single-branch --depth=1 \
+cd scalapack && make lib
+cp libscalapack.a /usr/local/lib/ 
+```
+
+## FFTW
+The support to FFTW2 is out-dated in ABACUS; FFTW here only reference to FFTW3. 
+Simply installing FFTW by `apt-get` will not install the MPI support part, _i.e._ a serial version of FFTW. To get FFTW with parallelism support, build from source:
+
+```bash
+wget http://www.fftw.org/fftw-3.3.9.tar.gz 
+tar zxvf fftw-3.3.9.tar.gz 
+cd fftw-3.3.9 
+./configure --enable-mpi-fortran --enable-orterun-prefix-by-default FC=gfortran 
+make -j9
+make PREFIX=/usr/local install
+```
+
