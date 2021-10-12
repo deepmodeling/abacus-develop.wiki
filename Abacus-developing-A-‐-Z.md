@@ -22,7 +22,7 @@ This is the easiest process to start developing ABACUS. You can follow this work
 * there are many branch in ABACUS repository, the main branch in deepmodeling/abacus-develop is develop, only mature function would be accepted in develop branch. If you want to develop a new function based on ABACUS code, you should create a new branch to update your immature code.
     * The method to clone target branch such as develop
 
-        git clone -b develop https://github.com/deepmodeling/abacus-develop.git
+            git clone -b develop https://github.com/deepmodeling/abacus-develop.git
     * The command to create your new branch in your folk ABACUS repository
 
-        git branch 
+            git branch 
