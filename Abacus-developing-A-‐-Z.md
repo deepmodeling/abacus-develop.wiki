@@ -25,4 +25,5 @@ This is the easiest process to start developing ABACUS. You can follow this work
             git clone -b develop https://github.com/deepmodeling/abacus-develop.git
     * The command to create your new branch in your folk ABACUS repository
 
-            git branch 
+            git branch -v
+            git push $yourrepository now-Branch:new-Branch
