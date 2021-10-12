@@ -21,6 +21,9 @@ Using [Container](https://code.visualstudio.com/docs/remote/containers) in VS Co
 The default shell is `bash` in most cases. We recomment replacing it with Z shell by the [Oh My Zsh](https://ohmyz.sh/) tool.
 
 Another choice is [fish shell](https://fishshell.com/). It comes with an user-friendly interface, however, and some compatiability issues - still worth trying.
+
+See [terminal shortcuts](https://support.apple.com/en-hk/guide/terminal/trmlshtcts/mac) if you are using apple terminal. Some key shortcuts is also applicable for linux shells.
+
 ### Visual Studio Code
 The best editor to use for remote developing. We'll discuss it on a dedicated page.
 
