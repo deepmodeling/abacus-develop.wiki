@@ -19,3 +19,5 @@ This is the easiest process to start developing ABACUS. You can follow this work
 
         git clone https://github.com/deepmodeling/abacus-develop.git
 
+* there are many branch in ABACUS repository, like this:
+![](file:///C:/Users/dyzhe/Pictures/branchs.png)
