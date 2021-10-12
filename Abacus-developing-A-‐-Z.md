@@ -16,5 +16,6 @@ This is the easiest process to start developing ABACUS. You can follow this work
 * You can register your own account in Github.com and then folk the repository.
 * The most active folk repository is https://github.com/deepmodeling/abacus-develop.git
 * You can easily download ABACUS code using command line in Linux:
+
     git clone https://github.com/deepmodeling/abacus-develop.git
 
