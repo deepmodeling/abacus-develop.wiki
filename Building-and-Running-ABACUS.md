@@ -96,7 +96,7 @@ make PREFIX=/usr/local install
 ## ELPA
 We use [ELPA](https://elpa.mpcdf.mpg.de/) to solve eigenvalue. 
 ```bash
- wget https://elpa.mpcdf.mpg.de/software/tarball-archive/Releases/2021.05.002/elpa-2021.05.002.tar.gz
+wget https://elpa.mpcdf.mpg.de/software/tarball-archive/Releases/2021.05.002/elpa-2021.05.002.tar.gz
 tar xzf elpa-2021.05.002.tar.gz
 cd elpa-2021.05.002 
 mkdir build 
