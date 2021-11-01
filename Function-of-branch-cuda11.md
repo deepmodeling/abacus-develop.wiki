@@ -292,3 +292,42 @@ void add_nonlocal_pp_cuda(
     const double2 *d_vkb_c,
     const int m);
 ```
+## Hybrid precision
+* Method1: Template
+```c++
+template<class T, class T2>
+void Diago_CG_CUDA<T, T2>::diag
+(
+    T2 *phi, // matrix nband*dim
+    T *e,
+    T2 *vkb_c,
+    const int &dim,
+    const int &dmx,
+    const int &n_band,
+    const T *precondition,
+    const T &eps,
+    const int &maxter,
+    const bool &reorder,
+    int &notconv,
+    double &avg_iter
+)
+```
+* Method2: Reload
+```c++
+void add_nonlocal_pp_cuda(
+	float2 *hpsi_in,
+	const float2 *becp,
+	const float2 *d_vkb_c,
+	const int m);
+void add_nonlocal_pp_cuda(
+	double2 *hpsi_in,
+	const double2 *becp,
+	const double2 *d_vkb_c,
+	const int m);
+```
+# global.h
+## Add these macros to catch the exceptions occur on device.
+* CHECK_CUDA
+* CHECK_CUFFT
+* CHECK_CUSOLVER
+* CHECK_CUBLAS
