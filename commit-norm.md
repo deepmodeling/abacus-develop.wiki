@@ -2,11 +2,11 @@
 * Each commit message contains "header，body and footer"
 * where header has "type，scope and subject", as below:
 
-### <header>(<type>(<scope>): <subject>)
+### /< header /> ( /< type /> ( /< scope/> ): /< subject/> )
 // blank line
-### <body>
+### /< body/>
 // blank line
-### <footer>
+### /< footer/> 
 commit message norm
 total norm
 * 【demand】header；
