@@ -15,7 +15,7 @@ total norm
 ### Type：
 【demand】lowercase；
 【demand】one of list below:
-* feat：new function
+* feature：new function
 * fix：a bug has fixed
 * docs：only documentation changes
 * style：only code format
