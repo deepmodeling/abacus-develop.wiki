@@ -9,7 +9,7 @@ Host <server_name> # whatever you like to name the server, e.g. abacus
     HostName <ip_address> # the IP address to the server
     User <user> # the username on the server, e.g. root
 ```
-After that, you can use `ssh server_name` which is equivalent to `ssh user@ip_address`.
+After that, you can use `ssh server_name` which is equivalent to `ssh user@ip_address`. Read more about SSH config files [here](https://linux.die.net/man/5/ssh_config).
 
 Besides, we recommend using public key authentication to avoid entering password all the time. This takes two steps: 
 - Generate a key: `ssh-keygen`. This will generate a key pair under `~/.ssh/`. The passphrase can left blank, or the passphrase will be requested every time connecting remote server.
