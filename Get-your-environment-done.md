@@ -2,14 +2,20 @@ You are trying to run abacus either on your computer or a remote server accessed
 
 # Developing on a Remote Server 
 ## Connect to Remote Server
-Use `ssh`.
+Use `ssh`. We recommend add these lines to `~/.ssh/config`(if this file does not exists, create one) :
 
-And, of course that's not all of this part. 
-We strongly recommend using public key authentication to avoid entering password all the time. This takes two steps: 
-- generate a key: `ssh-keygen`, and 
-- put the key onto the server: `ssh-copy-id user@host`. This is the very last time you enter your password.
+```bash
+Host <server_name> # whatever you like to name the server, e.g. abacus
+    HostName <ip_address> # the IP address to the server
+    User <user> # the username on the server, e.g. root
+```
+After that, you can use `ssh server_name` which is equivalent to `ssh user@ip_address`.
 
-For Windows users, follow [Install OpenSSH](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) guide to install the `ssh` and `ssh-keygen` tools. There is not a `ssh-copy-id` command on Windows, so you have to do it manually. Try `type $env:USERPROFILE\.ssh\id_rsa.pub | ssh user@host "cat >> .ssh/authorized_keys"`.  Read the [origin blog post](https://www.chrisjhart.com/Windows-10-ssh-copy-id/) for further information.
+Besides, we recommend using public key authentication to avoid entering password all the time. This takes two steps: 
+- Generate a key: `ssh-keygen`. This will generate a key pair under `~/.ssh/`. The passphrase can left blank, or the passphrase will be requested every time connecting remote server.
+- Put the key onto the server: `ssh-copy-id user@host`. This is the very last time you enter your password. This command conforms to the `config` file you've set above, _i.e._ using `ssh-copy-id server_name` also works.
+
+For Windows users, follow [Install OpenSSH](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) guide to install the `ssh` and `ssh-keygen` tools on local machine. There is not a `ssh-copy-id` command on Windows, so you have to do it manually. Try `type $env:USERPROFILE\.ssh\id_rsa.pub | ssh user@host "cat >> .ssh/authorized_keys"`.  Read the [origin blog post](https://www.chrisjhart.com/Windows-10-ssh-copy-id/) for further information.
 ## Fast lane
 Using [Container](https://code.visualstudio.com/docs/remote/containers) in VS Code, regardless of the platform you are on.
 - Click "Clone Repositry" in VS Code Explore page on side bar (usually left-top), and enter the address of abacus repositry.
