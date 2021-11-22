@@ -2,7 +2,7 @@ You are trying to run abacus either on your computer or a remote server accessed
 
 # Developing on a Remote Server 
 ## Connect to Remote Server
-Use `ssh`. We recommend add these lines to `~/.ssh/config`(if this file does not exists, create one) :
+Use `ssh <user>@<ip_address>`. We recommend add these lines to `~/.ssh/config`(if this file does not exists, create one) :
 
 ```bash
 Host <server_name> # whatever you like to name the server, e.g. abacus
