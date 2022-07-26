@@ -9,7 +9,7 @@ Too long; don't read: see also `dockerfile.*` under abacus repositry root path f
 ## Intel oneAPI toolkit
 The [Intel® oneAPI toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/commercial-base-hpc.html) provides a complete toolchain. The [Intel® oneAPI Base Toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/all-toolkits.html#base-kit) contains Intel® oneAPI Math Kernel Library (aka `MKL`), providing a fast BLAS library. The [Intel® oneAPI HPC Toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/all-toolkits.html#hpc-kit) contains compilers with MPI Library.
 
-**Pros**: you don't need to compile varios BLAS libraries by yourself.
+**Pros**: you don't need to compile various math libraries by yourself.
 
 **Cons**: **large disk usage**; potential backfire on non-Intel platform.
 
@@ -42,7 +42,7 @@ DO NOT forget to set env vars **each time** you create a new shell window! Most 
 
 The compilers we use are: `mpiicc`, `mpiicpc` and `mpiifort`, being counterparts to `mpicc`, `mpicxx` and `gfortran`.
 
-Now, go to the ELPA part after completing the installation. Continue to read if you decide not using Intel oneAPI kit.
+Now, **go to the ELPA part** after completing the installation. Continue to read if you decide not using Intel oneAPI kit.
 
 ## Compilers
 ### gcc
@@ -56,7 +56,7 @@ If the gcc is not qualified,
 ELPA requires a fortran compiler. `apt-get install gfortran` helps.
 
 ### MPI
-Abacus relies on MPI to scale up. This requires compilers with MPI wrapper, _e.g._ `mpicc`. We recommend using [MPICH](https://www.mpich.org/):
+Abacus relies on MPI to scale up. This requires compilers with MPI wrapper, _e.g._ `mpicc`. We recommend using [MPICH](https://www.mpich.org/) or OpenMPI:
 
 ```bash
 apt-get install mpich libmpich-dev
