@@ -131,3 +131,15 @@ We use [Cereal](https://uscilab.github.io/cereal/) to serialize data. It is a he
 git clone https://github.com/USCiLab/cereal.git \
 cp -r cereal/include /usr/local
 ```
+
+## LibXC
+[Libxc](https://tddft.org/programs/libxc/) is a library of exchange-correlation and kinetic energy functionals for density-functional theory.
+```bash
+wget https://gitlab.com/libxc/libxc/-/archive/5.1.5/libxc-5.1.5.tar.gz \
+    && tar xzf libxc-5.1.5.tar.gz \
+    && cd libxc-5.1.5 \
+    && mkdir build \
+    && cmake -B build -DBUILD_TESTING=OFF \
+    && cmake --build build \
+    && cmake --install build
+```
