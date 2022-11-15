@@ -1,11 +1,10 @@
 # Requirements
-Please refer to [installation guide](https://github.com/deepmodeling/abacus-develop/blob/develop/doc/install.md#prerequisites). Below, we will discuss each required components:
+Please refer to [installation guide](https://abacus.deepmodeling.com/en/latest/quick_start/easy_install.html). Below, we will discuss each required components:
 - Compiler, including MPI support
 - Math libs, including FFTW
 - ELPA
 - Cereal
 
-Too long; don't read: see also `dockerfile.*` under abacus repositry root path for reference. The lines starting with `RUN` indicate commands.
 ## Intel oneAPI toolkit
 The [Intel® oneAPI toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/commercial-base-hpc.html) provides a complete toolchain. The [Intel® oneAPI Base Toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/all-toolkits.html#base-kit) contains Intel® oneAPI Math Kernel Library (aka `MKL`), providing a fast BLAS library. The [Intel® oneAPI HPC Toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/all-toolkits.html#hpc-kit) contains compilers with MPI Library.
 
@@ -16,10 +15,10 @@ The [Intel® oneAPI toolkit](https://software.intel.com/content/www/us/en/develo
 Below are minimum required components by ABACUS:
 ```bash
 apt-get install -y  \
-		intel-oneapi-compiler-dpcpp-cpp-and-cpp-classic \
-		intel-oneapi-compiler-fortran \
-		intel-oneapi-mkl-devel \
-		intel-oneapi-mpi-devel
+	intel-oneapi-compiler-dpcpp-cpp-and-cpp-classic \
+	intel-oneapi-compiler-fortran \
+	intel-oneapi-mkl-devel \
+	intel-oneapi-mpi-devel
 ```
 
 **Alternatively**, install the whole Toolkit by the links above (recommended), or by the commands below. Be sure to check disk free space before:
@@ -46,17 +45,17 @@ Now, **go to the ELPA part** after completing the installation. Continue to read
 
 ## Compilers
 ### gcc
-Abacus requires a minimum `gcc` version of 4.9.2. Check by `gcc --version`.
+ABACUS requires a minimum `gcc` version of 5.1 . Check by `gcc --version`.
 We recommend using the latest `gcc`.
 If the gcc is not qualified,
 - Install from apt/yum: `apt-get install gcc`
-- Install [Red Hat Developer Toolset](Red Hat Developer Toolset)
+- Install [Red Hat Developer Toolset](https://developers.redhat.com/products/developertoolset/overview)
 
 ### gfortran
 ELPA requires a fortran compiler. `apt-get install gfortran` helps.
 
 ### MPI
-Abacus relies on MPI to scale up. This requires compilers with MPI wrapper, _e.g._ `mpicc`. We recommend using [MPICH](https://www.mpich.org/) or OpenMPI:
+Abacus relies on MPI to scale up. This requires compilers with MPI wrapper, _e.g._ `mpicc`. We recommend using [MPICH](https://www.mpich.org/):
 
 ```bash
 apt-get install mpich libmpich-dev
@@ -70,7 +69,7 @@ We use [OpenBLAS](https://github.com/xianyi/OpenBLAS).
 git clone https://github.com/xianyi/OpenBLAS.git
 cd OpenBLAS 
 make -j9 FC=gfortran
-make PREFIX=/usr/local install
+make install
 ```
 
 ### ScaLAPACK
@@ -85,10 +84,10 @@ The support to FFTW2 is out-dated in ABACUS; FFTW here only reference to FFTW3.
 Simply installing FFTW by `apt-get` will not install the MPI support part, _i.e._ a serial version of FFTW. To get FFTW with parallelism support, build from source:
 
 ```bash
-wget http://www.fftw.org/fftw-3.3.9.tar.gz 
-tar zxvf fftw-3.3.9.tar.gz 
-cd fftw-3.3.9 
-./configure --enable-mpi-fortran --enable-orterun-prefix-by-default FC=gfortran 
+wget http://www.fftw.org/fftw-3.3.9.tar.gz
+tar zxvf fftw-3.3.9.tar.gz
+cd fftw-3.3.9
+./configure --enable-mpi-fortran --enable-orterun-prefix-by-default FC=gfortran
 make -j9
 make PREFIX=/usr/local install
 ```
