@@ -134,9 +134,9 @@ cp -r cereal/include /usr/local
 ## LibXC
 [Libxc](https://tddft.org/programs/libxc/) is a library of exchange-correlation and kinetic energy functionals for density-functional theory.
 ```bash
-wget https://gitlab.com/libxc/libxc/-/archive/5.1.5/libxc-5.1.5.tar.gz \
-    && tar xzf libxc-5.1.5.tar.gz \
-    && cd libxc-5.1.5 \
+wget https://gitlab.com/libxc/libxc/-/archive/5.2.3/libxc-5.2.3.tar.gz \
+    && tar xzf libxc-5.2.3.tar.gz \
+    && cd libxc-5.2.3 \
     && mkdir build \
     && cmake -B build -DBUILD_TESTING=OFF \
     && cmake --build build \
