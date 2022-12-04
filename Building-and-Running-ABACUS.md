@@ -125,6 +125,15 @@ make -j9
 make install
 ln -s /usr/local/include/elpa-2021.05.002/elpa /usr/local/include/ 
 ```
+Please note that `ln -s /usr/local/include/elpa-2021.05.002/elpa /usr/local/include/` is necessary, alternatively you could edit the `cmake/FindELPA.cmake` by adding the `include/elpa-2021.05.002` into `find_path`.
+
+```
+find_path(ELPA_INCLUDE_DIR
+    elpa/elpa.h
+    HINTS ${ELPA_DIR}
+    PATH_SUFFIXES "include" "include/elpa" "include/elpa-2021.05.002"
+    )
+```
 
 ## Cereal
 We use [Cereal](https://uscilab.github.io/cereal/) to serialize data. It is a header-only library. 
