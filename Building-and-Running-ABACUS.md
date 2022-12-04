@@ -117,10 +117,12 @@ Here's another one for Intel oneAPI(don't forget to run `setvars.sh` before!):
 CC=mpiicc CXX=mpiicpc FC=mpiifort ../configure FCFLAGS="-mkl=cluster"
 ```
 
+Set the ELPA install directory by appending `PREFIX=~/elpa` (replacing with your directory here) as a parameter to `../configure`. ELPA by default install to `/usr/local`, which may requires system privilege.
+
 Build and install. 
 ```bash
 make -j9 
-make PREFIX=/usr/local install
+make install
 ln -s /usr/local/include/elpa-2021.05.002/elpa /usr/local/include/ 
 ```
 
