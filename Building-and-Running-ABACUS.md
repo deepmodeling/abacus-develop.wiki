@@ -114,10 +114,10 @@ For `gcc` compiler, use the configure command below:
 Here's another one for Intel oneAPI(don't forget to run `setvars.sh` before!):
 
 ```bash
-CC=mpiicc CXX=mpiicpc FC=mpiifort ../configure --enable-openmp FCFLAGS="-mkl=cluster"
+CC=mpiicc CXX=mpiicpc FC=mpiifort ../configure --enable-openmp FCFLAGS="-qmkl=cluster"
 ```
 
-Set the ELPA install directory by appending `PREFIX=~/elpa` (replacing with your directory here) as a parameter to `../configure`. ELPA by default install to `/usr/local`, which may requires system privilege.
+Set the ELPA install directory by appending `--prefix=/absolute_path/elpa` (replacing with your directory here) as a parameter to `../configure`. ELPA by default install to `/usr/local`, which may requires system privilege.
 
 Build and install. 
 ```bash
