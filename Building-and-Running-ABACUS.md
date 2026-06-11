@@ -52,7 +52,7 @@ If the gcc is not qualified,
 - Install [Red Hat Developer Toolset](https://developers.redhat.com/products/developertoolset/overview)
 
 ### gfortran
-ELPA requires a fortran compiler. `apt-get install gfortran` helps.
+ELPA and DFTD4 require a fortran compiler. `apt-get install gfortran` helps.
 
 ### MPI
 Abacus relies on MPI to scale up. This requires compilers with MPI wrapper, _e.g._ `mpicc`. We recommend using [MPICH](https://www.mpich.org/):
