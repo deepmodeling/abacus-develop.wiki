@@ -5,6 +5,8 @@ Please refer to [installation guide](https://abacus.deepmodeling.com/en/latest/q
 - ELPA
 - Cereal
 
+It's recommended to leverage [toolchain](https://github.com/deepmodeling/abacus-develop/tree/develop/toolchain) to install and manage the dependies required by ABACUS.
+
 ## Intel oneAPI toolkit
 The [Intel® oneAPI toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/commercial-base-hpc.html) provides a complete toolchain. The [Intel® oneAPI Base Toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/all-toolkits.html#base-kit) contains Intel® oneAPI Math Kernel Library (aka `MKL`), providing a fast BLAS library. The [Intel® oneAPI HPC Toolkit](https://software.intel.com/content/www/us/en/develop/tools/oneapi/all-toolkits.html#hpc-kit) contains compilers with MPI Library.
 
@@ -152,4 +154,15 @@ wget https://gitlab.com/libxc/libxc/-/archive/6.2.0/libxc-6.2.0.tar.gz \
     && cmake -B build -DCMAKE_INSTALL_PREFIX=~/libxc -DBUILD_TESTING=OFF \
     && cmake --build build \
     && cmake --install build
+```
+
+## DFTD4
+[DFTD4](https://dftd4.github.io/dftd4/) is a package to calculate DFT-D4 dispersion correction. Be sure that a BLAS is provided through environment variables before building dftd4.
+```bash
+wget https://github.com/dftd4/dftd4/releases/download/v4.2.0/dftd4-4.2.0.tar.xz
+tar -xJf dftd4-4.2.0.tar.xz
+cd dftd4-4.2.0
+cmake -B build -DCMAKE_INSTALL_PREFIX=~/dftd4 -DBUILD_TESTING=OFF
+cmake --build build
+cmake --install build
 ```
